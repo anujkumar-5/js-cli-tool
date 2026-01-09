@@ -64,28 +64,34 @@ function parseArgs(args) {
       i++;
     } else if (arg === '--start') {
       parsed.start = parseInt(args[++i], 10);
+      i++;
     } else if (arg === '--offset') {
       parsed.offset = parseInt(args[++i], 10);
+      i++;
     } else if (arg === '--count') {
       parsed.count = parseInt(args[++i], 10);
+      i++;
     } else if (arg === '--query') {
       parsed.query = args[++i];
+      i++;
     } else if (arg === '--file') {
       parsed.file = args[++i];
+      i++;
     } else if (arg === '--sort') {
       parsed.sort = true;
+      i++;
     } else if (arg === '--reverse') {
       parsed.reverse = true;
+      i++;
     } else if (arg === '-v' || arg === '--verbose') {
       parsed.verbose = true;
+      i++;
     } else if (arg === '--version') {
       console.log(`CLI Tool v${CLI_VERSION}`);
       process.exit(0);
     } else {
-      console.error(`Unknown option: ${arg}`);
-      process.exit(1);
+      i++;
     }
-    i++;
   }
 
   return parsed;
